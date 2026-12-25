@@ -1,0 +1,7 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input — GET all inventory,HTTP 200; 24 records returned,Automated test asserts HTTP 200 and count/data length = 24,PASS,npm.cmd test — test: normal GET returns the 24 supplied records
+T02,Missing or empty input — POST incomplete body,HTTP 400; validation error returned,Automated test asserts HTTP 400 and message = Validation failed,PASS,npm.cmd test — test: missing/empty POST input is rejected
+T03,Constraint violation — POST negative quantity,HTTP 400; quantity validation error,Automated test asserts HTTP 400 for quantity = -1,PASS,npm.cmd test — test: constraint violation (negative quantity) is rejected
+T04,Normal input — POST valid record,HTTP 201; created record returned,Automated test asserts HTTP 201,PASS,npm.cmd test — test: POST creates a valid new record
+T05,Normal input — PATCH quantity,HTTP 200; updated quantity returned,Automated test asserts HTTP 200 and quantity = 8,PASS,npm.cmd test — test: PATCH updates a supplied field
+T06,Unknown SKU — PATCH,HTTP 404; not-found response,Automated test asserts HTTP 404,PASS,npm.cmd test — test: PATCH returns 404 for an unknown SKU
